@@ -14,17 +14,17 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane prefHeight="768.0" prefWidth="1100.0" style="-fx-background-color: #f4f6f9;" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.icet.ecom.controller.inventoryController.inventoryFormController">
+<BorderPane prefHeight="768.0" prefWidth="1100.0" style="-fx-background-color: #f4f6f9;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.icet.ecom.controller.inventoryController.inventoryFormController">
     <center>
         <VBox spacing="16.0" style="-fx-padding: 18;">
             <children>
                 <HBox alignment="CENTER_LEFT" spacing="12.0">
                     <children>
-                        <Label text="Inventory Management" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1a2535;" />
+                        <Label style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1a2535;" text="Inventory Management" />
                         <Region HBox.hgrow="ALWAYS" />
-                        <Button text="+ Add New Medicine" onAction="#handleAddMedicine" style="-fx-background-color: #28a745; -fx-text-fill: white; -fx-font-weight: bold;" />
-                        <Button text="Import" onAction="#handleImport" />
-                        <Button text="Export" onAction="#handleExport" />
+                        <Button onAction="#handleAddMedicine" style="-fx-background-color: #28a745; -fx-text-fill: white; -fx-font-weight: bold;" text="+ Add New Medicine" />
+                        <Button onAction="#handleImport" text="Import" />
+                        <Button onAction="#handleExport" text="Export" />
                     </children>
                 </HBox>
 
@@ -33,25 +33,25 @@
                         <VBox style="-fx-background-color: white; -fx-padding: 12; -fx-background-radius: 8;" HBox.hgrow="ALWAYS">
                             <children>
                                 <Label text="Total Medicines" />
-                                <Label fx:id="lblTotal" text="0" style="-fx-font-size: 22px; -fx-font-weight: bold;" />
+                                <Label fx:id="lblTotal" style="-fx-font-size: 22px; -fx-font-weight: bold;" text="0" />
                             </children>
                         </VBox>
                         <VBox style="-fx-background-color: white; -fx-padding: 12; -fx-background-radius: 8;" HBox.hgrow="ALWAYS">
                             <children>
                                 <Label text="In Stock" />
-                                <Label fx:id="lblInStock" text="0" style="-fx-font-size: 22px; -fx-font-weight: bold;" />
+                                <Label fx:id="lblInStock" style="-fx-font-size: 22px; -fx-font-weight: bold;" text="0" />
                             </children>
                         </VBox>
                         <VBox style="-fx-background-color: white; -fx-padding: 12; -fx-background-radius: 8;" HBox.hgrow="ALWAYS">
                             <children>
                                 <Label text="Low Stock" />
-                                <Label fx:id="lblLowStock" text="0" style="-fx-font-size: 22px; -fx-font-weight: bold;" />
+                                <Label fx:id="lblLowStock" style="-fx-font-size: 22px; -fx-font-weight: bold;" text="0" />
                             </children>
                         </VBox>
                         <VBox style="-fx-background-color: white; -fx-padding: 12; -fx-background-radius: 8;" HBox.hgrow="ALWAYS">
                             <children>
                                 <Label text="Expiring in 30 Days" />
-                                <Label fx:id="lblExpiring" text="0" style="-fx-font-size: 22px; -fx-font-weight: bold;" />
+                                <Label fx:id="lblExpiring" style="-fx-font-size: 22px; -fx-font-weight: bold;" text="0" />
                             </children>
                         </VBox>
                     </children>
@@ -59,13 +59,13 @@
 
                 <HBox alignment="CENTER_LEFT" spacing="10.0" style="-fx-background-color: white; -fx-padding: 10; -fx-background-radius: 8;">
                     <children>
-                        <TextField fx:id="searchField" promptText="Search by id, name, or brand" onKeyReleased="#handleSearch" HBox.hgrow="ALWAYS" />
+                        <TextField fx:id="searchField" onKeyReleased="#handleSearch" promptText="Search by id, name, or brand" HBox.hgrow="ALWAYS" />
                         <ComboBox fx:id="filterCategory" onAction="#handleCategoryFilter" prefWidth="150.0" />
                         <ComboBox fx:id="filterStatus" onAction="#handleStatusFilter" prefWidth="130.0" />
                         <ComboBox fx:id="filterExpiry" onAction="#handleExpiryFilter" prefWidth="150.0" />
-                        <ToggleButton fx:id="toggleLow" text="Low Stock" onAction="#handleToggleLowStock" />
-                        <ToggleButton fx:id="toggleExpired" text="Expired" onAction="#handleToggleExpired" />
-                        <Button text="Clear" onAction="#handleClearFilters" />
+                        <ToggleButton fx:id="toggleLow" onAction="#handleToggleLowStock" text="Low Stock" />
+                        <ToggleButton fx:id="toggleExpired" onAction="#handleToggleExpired" text="Expired" />
+                        <Button onAction="#handleClearFilters" text="Clear" />
                     </children>
                 </HBox>
 
@@ -73,8 +73,8 @@
                     <children>
                         <HBox alignment="CENTER_LEFT" spacing="8.0">
                             <children>
-                                <Label text="Medicine Inventory" style="-fx-font-weight: bold;" />
-                                <Label fx:id="lblRecordCount" text="(0 records)" style="-fx-text-fill: #64748b;" />
+                                <Label style="-fx-font-weight: bold;" text="Medicine Inventory" />
+                                <Label fx:id="lblRecordCount" style="-fx-text-fill: #64748b;" text="(0 records)" />
                                 <Region HBox.hgrow="ALWAYS" />
                                 <ComboBox fx:id="rowsPerPage" prefWidth="100.0" />
                             </children>
@@ -82,23 +82,23 @@
 
                         <TableView fx:id="inventoryTable" VBox.vgrow="ALWAYS">
                             <columns>
-                                <TableColumn fx:id="colMedId" text="ID" prefWidth="65.0" />
-                                <TableColumn fx:id="colMedName" text="Medicine" prefWidth="160.0" />
-                                <TableColumn fx:id="colGeneric" text="Brand" prefWidth="130.0" />
-                                <TableColumn fx:id="colCategory" text="Category" prefWidth="110.0" />
-                                <TableColumn fx:id="colBatch" text="Batch" prefWidth="80.0" />
-                                <TableColumn fx:id="colExpDate" text="Expiry" prefWidth="100.0" />
-                                <TableColumn fx:id="colQtyInStock" text="Qty" prefWidth="70.0" />
-                                <TableColumn fx:id="colReorderLvl" text="Reorder" prefWidth="80.0" />
-                                <TableColumn fx:id="colUnitPrice" text="Unit Price" prefWidth="95.0" />
-                                <TableColumn fx:id="colStatus" text="Status" prefWidth="95.0" />
-                                <TableColumn fx:id="colActions" text="Actions" prefWidth="80.0" />
+                                <TableColumn fx:id="colMedId" prefWidth="65.0" text="ID" />
+                                <TableColumn fx:id="colMedName" prefWidth="160.0" text="Medicine" />
+                                <TableColumn fx:id="colGeneric" prefWidth="130.0" text="Brand" />
+                                <TableColumn fx:id="colCategory" prefWidth="110.0" text="Category" />
+                                <TableColumn fx:id="colBatch" prefWidth="80.0" text="Batch" />
+                                <TableColumn fx:id="colExpDate" prefWidth="100.0" text="Expiry" />
+                                <TableColumn fx:id="colQtyInStock" prefWidth="70.0" text="Qty" />
+                                <TableColumn fx:id="colReorderLvl" prefWidth="80.0" text="Reorder" />
+                                <TableColumn fx:id="colUnitPrice" prefWidth="95.0" text="Unit Price" />
+                                <TableColumn fx:id="colStatus" prefWidth="95.0" text="Status" />
+                                <TableColumn fx:id="colActions" prefWidth="80.0" text="Actions" />
                             </columns>
                         </TableView>
 
                         <HBox alignment="CENTER_LEFT" spacing="10.0">
                             <children>
-                                <Label fx:id="lblPagingInfo" text="Showing 0 of 0 results" style="-fx-text-fill: #64748b;" />
+                                <Label fx:id="lblPagingInfo" style="-fx-text-fill: #64748b;" text="Showing 0 of 0 results" />
                                 <Region HBox.hgrow="ALWAYS" />
                                 <Pagination fx:id="tablePagination" pageCount="1" />
                             </children>
