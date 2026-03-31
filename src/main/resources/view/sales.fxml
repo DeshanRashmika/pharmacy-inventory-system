@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Pagination?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="900" prefWidth="1100" style="-fx-background-color: #f4f6f9;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.icet.ecom.controller.salesController.SalesFormController">
+
+    <left>
+        <VBox prefHeight="900.0" prefWidth="0.0" style="-fx-background-color: #1a2535;" />
+    </left>
+
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-background-color: #f4f6f9; -fx-background: #f4f6f9; -fx-border-width: 0;">
+            <VBox prefHeight="921.0" prefWidth="1072.0" spacing="20" style="-fx-padding: 28; -fx-background-color: #f4f6f9;">
+
+                <HBox alignment="CENTER_LEFT" spacing="12">
+                    <VBox spacing="4">
+                        <Label style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #1a2535; -fx-font-family: 'Segoe UI';" text="Sales &amp; Point of Sale" />
+                        <Label style="-fx-font-size: 12px; -fx-text-fill: #8899aa; -fx-font-family: 'Segoe UI';" text="Process prescriptions, manage sales transactions and view history" />
+                    </VBox>
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Button onAction="#handleNewSale" prefHeight="38" style="-fx-background-color: #28a745; -fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: bold; -fx-font-family: 'Segoe UI'; -fx-background-radius: 6; -fx-cursor: hand; -fx-padding: 0 20 0 20;" text="+ New Sale / Bill" />
+                    <Button onAction="#handleExport" prefHeight="38" style="-fx-background-color: white; -fx-text-fill: #1a2535; -fx-font-size: 13px; -fx-font-family: 'Segoe UI'; -fx-background-radius: 6; -fx-cursor: hand; -fx-padding: 0 16 0 16; -fx-border-color: #dce3ec; -fx-border-radius: 6; -fx-border-width: 1;" text="⬇ Export Sales" />
+                </HBox>
+
+                <HBox spacing="16">
+                    <VBox spacing="8" style="-fx-background-color: white; -fx-background-radius: 8; -fx-padding: 20 20 20 24; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.07), 6, 0, 0, 2);" HBox.hgrow="ALWAYS">
+                        <Label style="-fx-font-size: 13px; -fx-text-fill: #28a745; -fx-font-family: 'Segoe UI';" text="Today's Revenue (Rs)" />
+                        <Label fx:id="lblTodayRevenue" style="-fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: #1a2535; -fx-font-family: 'Segoe UI';" text="24,580" />
+                        <Label style="-fx-font-size: 11px; -fx-text-fill: #28a745;" text="↑ 12% vs yesterday" />
+                    </VBox>
+                    <VBox spacing="8" style="-fx-background-color: white; -fx-background-radius: 8; -fx-padding: 20 20 20 24; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.07), 6, 0, 0, 2);" HBox.hgrow="ALWAYS">
+                        <Label style="-fx-font-size: 13px; -fx-text-fill: #2979ff; -fx-font-family: 'Segoe UI';" text="Today's Transactions" />
+                        <Label fx:id="lblTodayTxn" style="-fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: #1a2535; -fx-font-family: 'Segoe UI';" text="87" />
+                        <Label style="-fx-font-size: 11px; -fx-text-fill: #aabbcc;" text="Bills generated today" />
+                    </VBox>
+                    <VBox spacing="8" style="-fx-background-color: white; -fx-background-radius: 8; -fx-padding: 20 20 20 24; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.07), 6, 0, 0, 2);" HBox.hgrow="ALWAYS">
+                        <Label style="-fx-font-size: 13px; -fx-text-fill: #9c27b0; -fx-font-family: 'Segoe UI';" text="Monthly Revenue (Rs)" />
+                        <Label fx:id="lblMonthRevenue" style="-fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: #1a2535; -fx-font-family: 'Segoe UI';" text="6,42,000" />
+                        <Label style="-fx-font-size: 11px; -fx-text-fill: #aabbcc;" text="February 2026" />
+                    </VBox>
+                    <VBox spacing="8" style="-fx-background-color: white; -fx-background-radius: 8; -fx-padding: 20 20 20 24; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.07), 6, 0, 0, 2);" HBox.hgrow="ALWAYS">
+                        <Label style="-fx-font-size: 13px; -fx-text-fill: #ff9800; -fx-font-family: 'Segoe UI';" text="Avg. Bill Value (Rs)" />
+                        <Label fx:id="lblAvgBill" style="-fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: #1a2535; -fx-font-family: 'Segoe UI';" text="282" />
+                        <Label style="-fx-font-size: 11px; -fx-text-fill: #aabbcc;" text="Per transaction today" />
+                    </VBox>
+                </HBox>
+
+                <HBox spacing="16">
+
+                    <VBox spacing="0" style="-fx-background-color: white; -fx-background-radius: 8; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.07), 6, 0, 0, 2);" HBox.hgrow="ALWAYS">
+
+                        <HBox alignment="CENTER_LEFT" spacing="12" style="-fx-padding: 16; -fx-border-color: transparent transparent #eef0f3 transparent; -fx-border-width: 1;">
+                            <Label style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #1a2535; -fx-font-family: 'Segoe UI';" text="Sales History" />
+                            <Region HBox.hgrow="ALWAYS" />
+                            <DatePicker fx:id="dateFrom" prefHeight="32" prefWidth="130" promptText="From" style="-fx-background-color: #f4f6f9; -fx-border-width: 0; -fx-background-radius: 5; -fx-font-size: 12px;" />
+                            <Label style="-fx-text-fill: #8899aa;" text="–" />
+                            <DatePicker fx:id="dateTo" prefHeight="32" prefWidth="130" promptText="To" style="-fx-background-color: #f4f6f9; -fx-border-width: 0; -fx-background-radius: 5; -fx-font-size: 12px;" />
+                            <Button onAction="#handleDateFilter" prefHeight="32" style="-fx-background-color: #2979ff; -fx-text-fill: white; -fx-font-size: 12px; -fx-background-radius: 5; -fx-cursor: hand; -fx-padding: 0 12 0 12;" text="Filter" />
+                        </HBox>
+
+                        <TableView fx:id="salesHistoryTable" prefHeight="500" style="-fx-background-color: transparent; -fx-border-width: 0;">
+                            <columns>
+                                <TableColumn fx:id="colBillNo" prefWidth="110" text="Bill No.">
+                                    <cellValueFactory><PropertyValueFactory property="billNumber" /></cellValueFactory>
+                                </TableColumn>
+                                <TableColumn fx:id="colPatient" prefWidth="130" text="Patient">
+                                    <cellValueFactory><PropertyValueFactory property="patientName" /></cellValueFactory>
+                                </TableColumn>
+                                <TableColumn fx:id="colSaleDate" prefWidth="110" text="Date">
+                                    <cellValueFactory><PropertyValueFactory property="saleDate" /></cellValueFactory>
+                                </TableColumn>
+                                <TableColumn fx:id="colSaleTime" prefWidth="80" text="Time">
+                                    <cellValueFactory><PropertyValueFactory property="saleTime" /></cellValueFactory>
+                                </TableColumn>
+                                <TableColumn fx:id="colItems" prefWidth="60" text="Items">
+                                    <cellValueFactory><PropertyValueFactory property="itemCount" /></cellValueFactory>
+                                </TableColumn>
+                                <TableColumn fx:id="colSaleTotal" prefWidth="100" text="Total (Rs)">
+                                    <cellValueFactory><PropertyValueFactory property="totalAmount" /></cellValueFactory>
+                                </TableColumn>
+                                <TableColumn fx:id="colPayMethod" prefWidth="90" text="Payment">
+                                    <cellValueFactory><PropertyValueFactory property="paymentMethod" /></cellValueFactory>
+                                </TableColumn>
+                                <TableColumn fx:id="colSaleActions" prefWidth="90" sortable="false" text="Actions" />
+                            </columns>
+                            <placeholder>
+                                <Label style="-fx-text-fill: #aabbcc; -fx-font-size: 13px;" text="No sales records found." />
+                            </placeholder>
+                        </TableView>
+
+                        <HBox alignment="CENTER_LEFT" prefHeight="21.0" prefWidth="1036.0" spacing="12" style="-fx-padding: 10 16 10 16; -fx-border-color: #eef0f3 transparent transparent transparent; -fx-border-width: 1;">
+                            <Label fx:id="lblSalesPaging" style="-fx-font-size: 12px; -fx-text-fill: #8899aa;" text="Showing 1 – 25 of 87 results" />
+                            <Region HBox.hgrow="ALWAYS" />
+                            <Pagination fx:id="salesPagination" currentPageIndex="0" pageCount="4" style="-fx-background-color: transparent;" />
+                        </HBox>
+                    </VBox>
+                </HBox>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+
+</BorderPane>

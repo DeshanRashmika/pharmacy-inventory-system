@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.geometry.*?>
+<?import javafx.collections.*?>
+
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<ScrollPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="edu.icet.ecom.controller.reposrtsController.ReportsFormController"
+            fitToWidth="true"
+            style="-fx-background-color: #f4f6f9; -fx-background: #f4f6f9; -fx-border-width: 0;">
+
+    <VBox spacing="20" style="-fx-padding: 28; -fx-background-color: #f4f6f9;">
+
+        <!-- ===== PAGE HEADER ===== -->
+        <HBox alignment="CENTER_LEFT" spacing="12">
+            <VBox spacing="4">
+                <Label text="Reports &amp; Analytics"
+                       style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #1a2535; -fx-font-family: 'Segoe UI';"/>
+                <Label text="Generate and export detailed inventory, sales and financial reports"
+                       style="-fx-font-size: 12px; -fx-text-fill: #8899aa; -fx-font-family: 'Segoe UI';"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <!-- Date Range -->
+            <HBox spacing="8" alignment="CENTER_LEFT"
+                  style="-fx-background-color: white; -fx-background-radius: 6; -fx-padding: 6 12 6 12; -fx-border-color: #dce3ec; -fx-border-radius: 6; -fx-border-width: 1;">
+                <Label text="Period:" style="-fx-font-size: 12px; -fx-text-fill: #8899aa;"/>
+                <DatePicker fx:id="dpDateFrom" promptText="From" prefHeight="30" prefWidth="130"
+                            style="-fx-background-color: #f4f6f9; -fx-border-width: 0; -fx-font-size: 12px;"/>
+                <Label text="to" style="-fx-text-fill: #8899aa; -fx-font-size: 12px;"/>
+                <DatePicker fx:id="dpDateTo" promptText="To" prefHeight="30" prefWidth="130"
+                            style="-fx-background-color: #f4f6f9; -fx-border-width: 0; -fx-font-size: 12px;"/>
+                <Button text="Apply" prefHeight="30"
+                        style="-fx-background-color: #2979ff; -fx-text-fill: white; -fx-font-size: 12px; -fx-background-radius: 5; -fx-cursor: hand; -fx-padding: 0 12 0 12;"
+                        onAction="#btnApplyDateOnAction"/>
+            </HBox>
+            <Button text="Export PDF" prefHeight="38"
+                    style="-fx-background-color: #e53935; -fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: bold; -fx-font-family: 'Segoe UI'; -fx-background-radius: 6; -fx-cursor: hand; -fx-padding: 0 16 0 16;"
+                    onAction="#btnExportPdfOnAction"/>
+            <Button text="Export Excel" prefHeight="38"
+                    style="-fx-background-color: #28a745; -fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: bold; -fx-font-family: 'Segoe UI'; -fx-background-radius: 6; -fx-cursor: hand; -fx-padding: 0 16 0 16;"
+                    onAction="#btnExportExcelOnAction"/>
+        </HBox>
+
+        <!-- ===== SUMMARY STAT CARDS ===== -->
+        <HBox spacing="16">
+            <VBox spacing="8" HBox.hgrow="ALWAYS"
+                  style="-fx-background-color: white; -fx-background-radius: 8; -fx-padding: 20 20 20 24; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.07), 6, 0, 0, 2);">
+                <Label text="Total Revenue (Rs)" style="-fx-font-size: 13px; -fx-text-fill: #28a745; -fx-font-family: 'Segoe UI';"/>
+                <Label fx:id="lblTotalRevenue" text="0" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #1a2535; -fx-font-family: 'Segoe UI';"/>
+                <Label fx:id="lblRevenueTrend" text="vs last period" style="-fx-font-size: 11px; -fx-text-fill: #aabbcc;"/>
+            </VBox>
+            <VBox spacing="8" HBox.hgrow="ALWAYS"
+                  style="-fx-background-color: white; -fx-background-radius: 8; -fx-padding: 20 20 20 24; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.07), 6, 0, 0, 2);">
+                <Label text="Total Sales" style="-fx-font-size: 13px; -fx-text-fill: #2979ff; -fx-font-family: 'Segoe UI';"/>
+                <Label fx:id="lblTotalSales" text="0" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #1a2535; -fx-font-family: 'Segoe UI';"/>
+                <Label text="Transactions this period" style="-fx-font-size: 11px; -fx-text-fill: #aabbcc;"/>
+            </VBox>
+            <VBox spacing="8" HBox.hgrow="ALWAYS"
+                  style="-fx-background-color: white; -fx-background-radius: 8; -fx-padding: 20 20 20 24; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.07), 6, 0, 0, 2);">
+                <Label text="Total Purchases (Rs)" style="-fx-font-size: 13px; -fx-text-fill: #ff9800; -fx-font-family: 'Segoe UI';"/>
+                <Label fx:id="lblTotalPurchases" text="0" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #1a2535; -fx-font-family: 'Segoe UI';"/>
+                <Label text="Stock procurement cost" style="-fx-font-size: 11px; -fx-text-fill: #aabbcc;"/>
+            </VBox>
+            <VBox spacing="8" HBox.hgrow="ALWAYS"
+                  style="-fx-background-color: white; -fx-background-radius: 8; -fx-padding: 20 20 20 24; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.07), 6, 0, 0, 2);">
+                <Label text="Gross Profit (Rs)" style="-fx-font-size: 13px; -fx-text-fill: #9c27b0; -fx-font-family: 'Segoe UI';"/>
+                <Label fx:id="lblGrossProfit" text="0" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #1a2535; -fx-font-family: 'Segoe UI';"/>
+                <Label fx:id="lblProfitMargin" text="margin" style="-fx-font-size: 11px; -fx-text-fill: #aabbcc;"/>
+            </VBox>
+        </HBox>
+
+        <!-- ===== CHARTS ROW ===== -->
+        <HBox spacing="16">
+
+            <!-- Revenue Line Chart -->
+            <VBox spacing="12" HBox.hgrow="ALWAYS"
+                  style="-fx-background-color: white; -fx-background-radius: 8; -fx-padding: 16; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.07), 6, 0, 0, 2);">
+                <HBox alignment="CENTER_LEFT">
+                    <Label text="Revenue Trend"
+                           style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1a2535; -fx-font-family: 'Segoe UI';"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <ComboBox fx:id="cmbRevenuePeriod" prefHeight="30" prefWidth="110"
+                              style="-fx-background-color: #f4f6f9; -fx-border-width: 0; -fx-font-size: 12px; -fx-background-radius: 5;"
+                              onAction="#cmbRevenuePeriodOnAction"/>
+                </HBox>
+                <LineChart fx:id="chartRevenue" prefHeight="210" animated="true"
+                           style="-fx-background-color: transparent;">
+                    <xAxis>
+                        <CategoryAxis side="BOTTOM" tickLabelFill="#8899aa"/>
+                    </xAxis>
+                    <yAxis>
+                        <NumberAxis side="LEFT" tickLabelFill="#8899aa"/>
+                    </yAxis>
+                </LineChart>
+            </VBox>
+
+            <!-- Sales by Category Bar Chart -->
+            <VBox spacing="12" prefWidth="340"
+                  style="-fx-background-color: white; -fx-background-radius: 8; -fx-padding: 16; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.07), 6, 0, 0, 2);">
+                <Label text="Sales by Category"
+                       style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1a2535; -fx-font-family: 'Segoe UI';"/>
+                <BarChart fx:id="chartCategory" prefHeight="210" animated="true"
+                          style="-fx-background-color: transparent;">
+                    <xAxis>
+                        <CategoryAxis side="BOTTOM" tickLabelFill="#8899aa"/>
+                    </xAxis>
+                    <yAxis>
+                        <NumberAxis side="LEFT" tickLabelFill="#8899aa"/>
+                    </yAxis>
+                </BarChart>
+            </VBox>
+        </HBox>
+
+        <!-- ===== REPORT TABLE WITH TABS ===== -->
+        <VBox style="-fx-background-color: white; -fx-background-radius: 8; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.07), 6, 0, 0, 2);">
+
+            <!-- Tab Bar -->
+            <HBox spacing="0"
+                  style="-fx-background-color: white; -fx-border-color: transparent transparent #eef0f3 transparent; -fx-border-width: 1; -fx-padding: 0 16 0 16;">
+                <Button fx:id="btnTabSales" text="Sales Report" prefHeight="46"
+                        style="-fx-background-color: transparent; -fx-text-fill: #2979ff; -fx-font-size: 13px; -fx-font-weight: bold; -fx-font-family: 'Segoe UI'; -fx-cursor: hand; -fx-border-color: transparent transparent #2979ff transparent; -fx-border-width: 0 0 3 0; -fx-padding: 0 16 0 0;"
+                        onAction="#btnTabSalesOnAction"/>
+                <Button fx:id="btnTabStock" text="Stock Report" prefHeight="46"
+                        style="-fx-background-color: transparent; -fx-text-fill: #8899aa; -fx-font-size: 13px; -fx-font-family: 'Segoe UI'; -fx-cursor: hand; -fx-padding: 0 16 0 16;"
+                        onAction="#btnTabStockOnAction"/>
+                <Button fx:id="btnTabExpiry" text="Expiry Report" prefHeight="46"
+                        style="-fx-background-color: transparent; -fx-text-fill: #8899aa; -fx-font-size: 13px; -fx-font-family: 'Segoe UI'; -fx-cursor: hand; -fx-padding: 0 16 0 16;"
+                        onAction="#btnTabExpiryOnAction"/>
+                <Button fx:id="btnTabPurchase" text="Purchase Report" prefHeight="46"
+                        style="-fx-background-color: transparent; -fx-text-fill: #8899aa; -fx-font-size: 13px; -fx-font-family: 'Segoe UI'; -fx-cursor: hand; -fx-padding: 0 16 0 16;"
+                        onAction="#btnTabPurchaseOnAction"/>
+                <Button fx:id="btnTabProfit" text="Profit &amp; Loss" prefHeight="46"
+                        style="-fx-background-color: transparent; -fx-text-fill: #8899aa; -fx-font-size: 13px; -fx-font-family: 'Segoe UI'; -fx-cursor: hand; -fx-padding: 0 16 0 16;"
+                        onAction="#btnTabProfitOnAction"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <HBox alignment="CENTER_LEFT" spacing="6"
+                      style="-fx-background-color: #f4f6f9; -fx-background-radius: 5; -fx-padding: 6 12 6 12;">
+                    <Label text="Search:" style="-fx-font-size: 11px; -fx-text-fill: #8899aa;"/>
+                    <TextField fx:id="txtReportSearch" promptText="Search report..."
+                               style="-fx-background-color: transparent; -fx-border-width: 0; -fx-font-size: 12px; -fx-pref-width: 160;"
+                               onKeyReleased="#txtReportSearchOnKeyReleased"/>
+                </HBox>
+            </HBox>
+
+            <!-- Report Data Table -->
+            <TableView fx:id="tblReport" prefHeight="330"
+                       style="-fx-background-color: transparent; -fx-border-width: 0;">
+                <columns>
+                    <TableColumn fx:id="colRptDate" text="Date" prefWidth="105">
+                        <cellValueFactory><PropertyValueFactory property="date"/></cellValueFactory>
+                    </TableColumn>
+                    <TableColumn fx:id="colRptBillNo" text="Bill No." prefWidth="105">
+                        <cellValueFactory><PropertyValueFactory property="billNumber"/></cellValueFactory>
+                    </TableColumn>
+                    <TableColumn fx:id="colRptMedicine" text="Medicine" prefWidth="165">
+                        <cellValueFactory><PropertyValueFactory property="medicine"/></cellValueFactory>
+                    </TableColumn>
+                    <TableColumn fx:id="colRptCategory" text="Category" prefWidth="115">
+                        <cellValueFactory><PropertyValueFactory property="category"/></cellValueFactory>
+                    </TableColumn>
+                    <TableColumn fx:id="colRptQtySold" text="Qty Sold" prefWidth="85">
+                        <cellValueFactory><PropertyValueFactory property="qtySold"/></cellValueFactory>
+                    </TableColumn>
+                    <TableColumn fx:id="colRptUnitPrice" text="Unit Price" prefWidth="95">
+                        <cellValueFactory><PropertyValueFactory property="unitPrice"/></cellValueFactory>
+                    </TableColumn>
+                    <TableColumn fx:id="colRptRevenue" text="Revenue (Rs)" prefWidth="115">
+                        <cellValueFactory><PropertyValueFactory property="revenue"/></cellValueFactory>
+                    </TableColumn>
+                    <TableColumn fx:id="colRptCost" text="Cost (Rs)" prefWidth="105">
+                        <cellValueFactory><PropertyValueFactory property="cost"/></cellValueFactory>
+                    </TableColumn>
+                    <TableColumn fx:id="colRptProfit" text="Profit (Rs)" prefWidth="105">
+                        <cellValueFactory><PropertyValueFactory property="profit"/></cellValueFactory>
+                    </TableColumn>
+                </columns>
+                <placeholder>
+                    <Label text="No report data. Select a date range and click Apply."
+                           style="-fx-text-fill: #aabbcc; -fx-font-size: 13px; -fx-font-family: 'Segoe UI';"/>
+                </placeholder>
+            </TableView>
+
+            <!-- Footer Totals + Pagination -->
+            <HBox alignment="CENTER_LEFT" spacing="20"
+                  style="-fx-padding: 10 16 10 16; -fx-background-color: #f4f6f9; -fx-border-color: #eef0f3 transparent transparent transparent; -fx-border-width: 1; -fx-background-radius: 0 0 8 8;">
+                <Label text="Total Revenue:" style="-fx-font-size: 12px; -fx-text-fill: #8899aa;"/>
+                <Label fx:id="lblTableRevTotal" text="Rs 0"
+                       style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #28a745;"/>
+                <Label text="  |  Total Profit:" style="-fx-font-size: 12px; -fx-text-fill: #8899aa;"/>
+                <Label fx:id="lblTableProfTotal" text="Rs 0"
+                       style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #9c27b0;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="lblRptPagingInfo" text=""
+                       style="-fx-font-size: 12px; -fx-text-fill: #8899aa;"/>
+                <Pagination fx:id="reportPagination" pageCount="1" currentPageIndex="0"
+                            style="-fx-background-color: transparent;"/>
+            </HBox>
+        </VBox>
+
+        <!-- ===== QUICK REPORT CARDS ===== -->
+        <VBox spacing="12"
+              style="-fx-background-color: white; -fx-background-radius: 8; -fx-padding: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.07), 6, 0, 0, 2);">
+            <Label text="Quick Reports"
+                   style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #1a2535; -fx-font-family: 'Segoe UI';"/>
+            <Label text="One-click generation for common pharmacy reports"
+                   style="-fx-font-size: 12px; -fx-text-fill: #8899aa;"/>
+            <HBox spacing="12">
+
+                <VBox spacing="8" HBox.hgrow="ALWAYS" alignment="CENTER"
+                      style="-fx-background-color: #f0f7ff; -fx-background-radius: 8; -fx-padding: 18; -fx-cursor: hand;"
+                      onMouseClicked="#btnQuickSalesOnAction">
+                    <Label text="Daily Sales" style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #1a2535;"/>
+                    <Label text="Today's sales summary" style="-fx-font-size: 11px; -fx-text-fill: #8899aa;"/>
+                </VBox>
+
+                <VBox spacing="8" HBox.hgrow="ALWAYS" alignment="CENTER"
+                      style="-fx-background-color: #f0fff4; -fx-background-radius: 8; -fx-padding: 18; -fx-cursor: hand;"
+                      onMouseClicked="#btnQuickStockOnAction">
+                    <Label text="Stock Status" style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #1a2535;"/>
+                    <Label text="Current inventory levels" style="-fx-font-size: 11px; -fx-text-fill: #8899aa;"/>
+                </VBox>
+
+                <VBox spacing="8" HBox.hgrow="ALWAYS" alignment="CENTER"
+                      style="-fx-background-color: #fff8e1; -fx-background-radius: 8; -fx-padding: 18; -fx-cursor: hand;"
+                      onMouseClicked="#btnQuickExpiryOnAction">
+                    <Label text="Expiry Alert" style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #1a2535;"/>
+                    <Label text="Medicines expiring soon" style="-fx-font-size: 11px; -fx-text-fill: #8899aa;"/>
+                </VBox>
+
+                <VBox spacing="8" HBox.hgrow="ALWAYS" alignment="CENTER"
+                      style="-fx-background-color: #fce4ec; -fx-background-radius: 8; -fx-padding: 18; -fx-cursor: hand;"
+                      onMouseClicked="#btnQuickLowStockOnAction">
+                    <Label text="Low Stock" style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #1a2535;"/>
+                    <Label text="Items below reorder level" style="-fx-font-size: 11px; -fx-text-fill: #8899aa;"/>
+                </VBox>
+
+                <VBox spacing="8" HBox.hgrow="ALWAYS" alignment="CENTER"
+                      style="-fx-background-color: #f3e5f5; -fx-background-radius: 8; -fx-padding: 18; -fx-cursor: hand;"
+                      onMouseClicked="#btnQuickProfitOnAction">
+                    <Label text="Profit &amp; Loss" style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #1a2535;"/>
+                    <Label text="Monthly P&amp;L statement" style="-fx-font-size: 11px; -fx-text-fill: #8899aa;"/>
+                </VBox>
+
+                <VBox spacing="8" HBox.hgrow="ALWAYS" alignment="CENTER"
+                      style="-fx-background-color: #e8eaf6; -fx-background-radius: 8; -fx-padding: 18; -fx-cursor: hand;"
+                      onMouseClicked="#btnQuickSupplierOnAction">
+                    <Label text="Supplier Summary" style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #1a2535;"/>
+                    <Label text="Purchase and order history" style="-fx-font-size: 11px; -fx-text-fill: #8899aa;"/>
+                </VBox>
+
+            </HBox>
+        </VBox>
+
+    </VBox>
+</ScrollPane>

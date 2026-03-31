@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane prefHeight="640.0" prefWidth="560.0" style="-fx-background-color: #f4f6f9;" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.icet.ecom.controller.salesController.NewSalePopupController">
+    <fx:define>
+        <ToggleGroup fx:id="paymentGroup" />
+    </fx:define>
+
+    <children>
+        <VBox spacing="12.0" style="-fx-padding: 14;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+            <HBox alignment="CENTER_LEFT" style="-fx-padding: 8 4 8 4;">
+                <Label text="New Sale" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #0f172a;" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Label fx:id="lblBillNo" text="Bill #: B-2026-0001" style="-fx-text-fill: #94a3b8; -fx-font-size: 16px;" />
+                <Button text="X" onAction="#handleClose" style="-fx-background-color: transparent; -fx-text-fill: #64748b; -fx-font-weight: bold;" />
+            </HBox>
+
+            <VBox spacing="10.0" style="-fx-background-color: white; -fx-background-radius: 10; -fx-padding: 14;">
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <Label text="Patient Name:" prefWidth="120.0" style="-fx-text-fill: #64748b;" />
+                    <TextField fx:id="patientName" promptText="Enter patient name" HBox.hgrow="ALWAYS" style="-fx-background-color: #f1f5f9;" />
+                </HBox>
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <Label text="Doctor / Rx No:" prefWidth="120.0" style="-fx-text-fill: #64748b;" />
+                    <TextField fx:id="prescriptionNo" promptText="Rx Number (optional)" HBox.hgrow="ALWAYS" style="-fx-background-color: #f1f5f9;" />
+                </HBox>
+
+                <Label text="Add Medicine to Bill" style="-fx-font-size: 18px; -fx-font-weight: bold;" />
+                <HBox spacing="8.0">
+                    <TextField fx:id="medicineSearchPos" onKeyReleased="#handleMedicineSearchPos" promptText="Search medicine by name or ID..." HBox.hgrow="ALWAYS" style="-fx-background-color: #f1f5f9;" />
+                    <Button text="Add" onAction="#handleAddToCart" style="-fx-background-color: #2563eb; -fx-text-fill: white;" />
+                </HBox>
+
+                <TableView fx:id="cartTable" prefHeight="240.0">
+                    <columns>
+                        <TableColumn fx:id="colCartName" prefWidth="190.0" text="Medicine">
+                            <cellValueFactory><PropertyValueFactory property="medicineName" /></cellValueFactory>
+                        </TableColumn>
+                        <TableColumn fx:id="colCartQty" prefWidth="75.0" text="Qty">
+                            <cellValueFactory><PropertyValueFactory property="quantity" /></cellValueFactory>
+                        </TableColumn>
+                        <TableColumn fx:id="colCartPrice" prefWidth="105.0" text="Unit Price">
+                            <cellValueFactory><PropertyValueFactory property="unitPrice" /></cellValueFactory>
+                        </TableColumn>
+                        <TableColumn fx:id="colCartTotal" prefWidth="105.0" text="Total">
+                            <cellValueFactory><PropertyValueFactory property="lineTotal" /></cellValueFactory>
+                        </TableColumn>
+                        <TableColumn fx:id="colCartRemove" prefWidth="55.0" text="" />
+                    </columns>
+                    <placeholder>
+                        <Label text="No items added yet." style="-fx-text-fill: #94a3b8;" />
+                    </placeholder>
+                </TableView>
+
+                <VBox spacing="8.0" style="-fx-background-color: #f1f5f9; -fx-background-radius: 8; -fx-padding: 10;">
+                    <HBox alignment="CENTER_LEFT">
+                        <Label text="Subtotal:" style="-fx-text-fill: #64748b;" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label fx:id="lblSubtotal" text="Rs 0.00" />
+                    </HBox>
+                    <HBox alignment="CENTER_LEFT">
+                        <Label text="Discount (%):" style="-fx-text-fill: #64748b;" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <TextField fx:id="discountField" text="0" onKeyReleased="#handleDiscount" prefWidth="80.0" style="-fx-background-color: white;" />
+                    </HBox>
+                    <Separator />
+                    <HBox alignment="CENTER_LEFT">
+                        <Label text="TOTAL:" style="-fx-font-size: 20px; -fx-font-weight: bold;" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label fx:id="lblGrandTotal" text="Rs 0.00" style="-fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: #16a34a;" />
+                    </HBox>
+                </VBox>
+
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <Label text="Payment:" style="-fx-text-fill: #64748b;" />
+                    <RadioButton fx:id="rbCash" selected="true" text="Cash" toggleGroup="$paymentGroup" />
+                    <RadioButton fx:id="rbCard" text="Card" toggleGroup="$paymentGroup" />
+                    <RadioButton fx:id="rbInsurance" text="Insurance" toggleGroup="$paymentGroup" />
+                </HBox>
+
+                <HBox spacing="10.0">
+                    <Button text="Clear" onAction="#handleClearBill" style="-fx-background-color: white; -fx-border-color: #ef4444; -fx-text-fill: #ef4444;" HBox.hgrow="ALWAYS" />
+                    <Button text="Print Bill" onAction="#handlePrintBill" style="-fx-background-color: white; -fx-border-color: #cbd5e1;" HBox.hgrow="ALWAYS" />
+                    <Button text="Confirm Sale" onAction="#handleConfirmSale" style="-fx-background-color: #16a34a; -fx-text-fill: white; -fx-font-weight: bold;" HBox.hgrow="ALWAYS" />
+                </HBox>
+
+                <Label fx:id="lblStatus" text="" style="-fx-text-fill: #334155;" wrapText="true" />
+            </VBox>
+        </VBox>
+    </children>
+</AnchorPane>
+
