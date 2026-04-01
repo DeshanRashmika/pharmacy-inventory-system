@@ -1,9 +1,7 @@
 package edu.icet.ecom.repository.impl;
-
 import edu.icet.ecom.Dto.ReportRowDto;
 import edu.icet.ecom.db.DbConnection;
 import edu.icet.ecom.repository.ReportRepository;
-
 import java.sql.Connection;
 import java.sql.Date;
 import java.sql.PreparedStatement;
@@ -112,7 +110,6 @@ public class ReportRepositoryImpl implements ReportRepository {
                 statement.setDate(1, Date.valueOf(value));
             }
             case STOCK -> {
-                // No bind params.
             }
         }
     }
