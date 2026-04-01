@@ -11,14 +11,7 @@ import javafx.fxml.FXML;
 import javafx.scene.chart.BarChart;
 import javafx.scene.chart.LineChart;
 import javafx.scene.chart.XYChart;
-import javafx.scene.control.Button;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.DatePicker;
-import javafx.scene.control.Label;
-import javafx.scene.control.Pagination;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
@@ -32,7 +25,7 @@ import java.util.Map;
 
 public class ReportsFormController {
 
-    private enum ReportTab { SALES, STOCK, EXPIRY, PURCHASE, PROFIT }
+    private enum ReportTab {SALES, STOCK, EXPIRY, PURCHASE, PROFIT}
 
     private static final String PERIOD_7_DAYS = "Last 7 days";
     private static final String PERIOD_30_DAYS = "Last 30 days";
@@ -44,37 +37,68 @@ public class ReportsFormController {
     private final FilteredList<ReportRow> filteredRows = new FilteredList<>(allRows, item -> true);
     private ReportTab activeTab = ReportTab.SALES;
 
-    @FXML private Button btnTabExpiry;
-    @FXML private Button btnTabProfit;
-    @FXML private Button btnTabPurchase;
-    @FXML private Button btnTabSales;
-    @FXML private Button btnTabStock;
-    @FXML private BarChart<String, Number> chartCategory;
-    @FXML private LineChart<String, Number> chartRevenue;
-    @FXML private ComboBox<String> cmbRevenuePeriod;
-    @FXML private TableColumn<ReportRow, String> colRptBillNo;
-    @FXML private TableColumn<ReportRow, String> colRptCategory;
-    @FXML private TableColumn<ReportRow, Double> colRptCost;
-    @FXML private TableColumn<ReportRow, LocalDate> colRptDate;
-    @FXML private TableColumn<ReportRow, String> colRptMedicine;
-    @FXML private TableColumn<ReportRow, Double> colRptProfit;
-    @FXML private TableColumn<ReportRow, Integer> colRptQtySold;
-    @FXML private TableColumn<ReportRow, Double> colRptRevenue;
-    @FXML private TableColumn<ReportRow, Double> colRptUnitPrice;
-    @FXML private DatePicker dpDateFrom;
-    @FXML private DatePicker dpDateTo;
-    @FXML private Label lblGrossProfit;
-    @FXML private Label lblProfitMargin;
-    @FXML private Label lblRevenueTrend;
-    @FXML private Label lblRptPagingInfo;
-    @FXML private Label lblTableProfTotal;
-    @FXML private Label lblTableRevTotal;
-    @FXML private Label lblTotalPurchases;
-    @FXML private Label lblTotalRevenue;
-    @FXML private Label lblTotalSales;
-    @FXML private Pagination reportPagination;
-    @FXML private TableView<ReportRow> tblReport;
-    @FXML private TextField txtReportSearch;
+    @FXML
+    private Button btnTabExpiry;
+    @FXML
+    private Button btnTabProfit;
+    @FXML
+    private Button btnTabPurchase;
+    @FXML
+    private Button btnTabSales;
+    @FXML
+    private Button btnTabStock;
+    @FXML
+    private BarChart<String, Number> chartCategory;
+    @FXML
+    private LineChart<String, Number> chartRevenue;
+    @FXML
+    private ComboBox<String> cmbRevenuePeriod;
+    @FXML
+    private TableColumn<ReportRow, String> colRptBillNo;
+    @FXML
+    private TableColumn<ReportRow, String> colRptCategory;
+    @FXML
+    private TableColumn<ReportRow, Double> colRptCost;
+    @FXML
+    private TableColumn<ReportRow, LocalDate> colRptDate;
+    @FXML
+    private TableColumn<ReportRow, String> colRptMedicine;
+    @FXML
+    private TableColumn<ReportRow, Double> colRptProfit;
+    @FXML
+    private TableColumn<ReportRow, Integer> colRptQtySold;
+    @FXML
+    private TableColumn<ReportRow, Double> colRptRevenue;
+    @FXML
+    private TableColumn<ReportRow, Double> colRptUnitPrice;
+    @FXML
+    private DatePicker dpDateFrom;
+    @FXML
+    private DatePicker dpDateTo;
+    @FXML
+    private Label lblGrossProfit;
+    @FXML
+    private Label lblProfitMargin;
+    @FXML
+    private Label lblRevenueTrend;
+    @FXML
+    private Label lblRptPagingInfo;
+    @FXML
+    private Label lblTableProfTotal;
+    @FXML
+    private Label lblTableRevTotal;
+    @FXML
+    private Label lblTotalPurchases;
+    @FXML
+    private Label lblTotalRevenue;
+    @FXML
+    private Label lblTotalSales;
+    @FXML
+    private Pagination reportPagination;
+    @FXML
+    private TableView<ReportRow> tblReport;
+    @FXML
+    private TextField txtReportSearch;
 
     @FXML
     public void initialize() {
@@ -84,22 +108,86 @@ public class ReportsFormController {
         applyFilters();
     }
 
-    @FXML void btnApplyDateOnAction(ActionEvent event) { loadReportData(); applyFilters(); }
-    @FXML void btnExportExcelOnAction(ActionEvent event) { exportCsv(); }
-    @FXML void btnExportPdfOnAction(ActionEvent event) { exportSummaryText(); }
-    @FXML void btnQuickExpiryOnAction(MouseEvent event) { setActiveTab(ReportTab.EXPIRY); }
-    @FXML void btnQuickLowStockOnAction(MouseEvent event) { setActiveTab(ReportTab.STOCK); }
-    @FXML void btnQuickProfitOnAction(MouseEvent event) { setActiveTab(ReportTab.PROFIT); }
-    @FXML void btnQuickSalesOnAction(MouseEvent event) { setActiveTab(ReportTab.SALES); }
-    @FXML void btnQuickStockOnAction(MouseEvent event) { setActiveTab(ReportTab.STOCK); }
-    @FXML void btnQuickSupplierOnAction(MouseEvent event) { setActiveTab(ReportTab.PURCHASE); }
-    @FXML void btnTabExpiryOnAction(ActionEvent event) { setActiveTab(ReportTab.EXPIRY); }
-    @FXML void btnTabProfitOnAction(ActionEvent event) { setActiveTab(ReportTab.PROFIT); }
-    @FXML void btnTabPurchaseOnAction(ActionEvent event) { setActiveTab(ReportTab.PURCHASE); }
-    @FXML void btnTabSalesOnAction(ActionEvent event) { setActiveTab(ReportTab.SALES); }
-    @FXML void btnTabStockOnAction(ActionEvent event) { setActiveTab(ReportTab.STOCK); }
-    @FXML void cmbRevenuePeriodOnAction(ActionEvent event) { updateCharts(); }
-    @FXML void txtReportSearchOnKeyReleased(KeyEvent event) { applyFilters(); }
+    @FXML
+    void btnApplyDateOnAction(ActionEvent event) {
+        loadReportData();
+        applyFilters();
+    }
+
+    @FXML
+    void btnExportExcelOnAction(ActionEvent event) {
+        exportCsv();
+    }
+
+    @FXML
+    void btnExportPdfOnAction(ActionEvent event) {
+        exportSummaryText();
+    }
+
+    @FXML
+    void btnQuickExpiryOnAction(MouseEvent event) {
+        setActiveTab(ReportTab.EXPIRY);
+    }
+
+    @FXML
+    void btnQuickLowStockOnAction(MouseEvent event) {
+        setActiveTab(ReportTab.STOCK);
+    }
+
+    @FXML
+    void btnQuickProfitOnAction(MouseEvent event) {
+        setActiveTab(ReportTab.PROFIT);
+    }
+
+    @FXML
+    void btnQuickSalesOnAction(MouseEvent event) {
+        setActiveTab(ReportTab.SALES);
+    }
+
+    @FXML
+    void btnQuickStockOnAction(MouseEvent event) {
+        setActiveTab(ReportTab.STOCK);
+    }
+
+    @FXML
+    void btnQuickSupplierOnAction(MouseEvent event) {
+        setActiveTab(ReportTab.PURCHASE);
+    }
+
+    @FXML
+    void btnTabExpiryOnAction(ActionEvent event) {
+        setActiveTab(ReportTab.EXPIRY);
+    }
+
+    @FXML
+    void btnTabProfitOnAction(ActionEvent event) {
+        setActiveTab(ReportTab.PROFIT);
+    }
+
+    @FXML
+    void btnTabPurchaseOnAction(ActionEvent event) {
+        setActiveTab(ReportTab.PURCHASE);
+    }
+
+    @FXML
+    void btnTabSalesOnAction(ActionEvent event) {
+        setActiveTab(ReportTab.SALES);
+    }
+
+    @FXML
+    void btnTabStockOnAction(ActionEvent event) {
+        setActiveTab(ReportTab.STOCK);
+    }
+
+    @FXML
+    void cmbRevenuePeriodOnAction(ActionEvent event) {
+        updateCharts();
+    }
+
+    @FXML
+    void txtReportSearchOnKeyReleased(KeyEvent event) {
+        applyFilters();
+    }
 
     private void configureTable() {
         colRptDate.setCellValueFactory(new PropertyValueFactory<>("date"));
@@ -272,7 +360,6 @@ public class ReportsFormController {
             lblRptPagingInfo.setText("Failed to export summary.");
         }
     }
-
     public static class ReportRow {
         private final LocalDate date;
         private final String billNumber;
@@ -298,15 +385,44 @@ public class ReportsFormController {
             this.expiryDate = expiryDate;
         }
 
-        public LocalDate getDate() { return date; }
-        public String getBillNumber() { return billNumber; }
-        public String getMedicine() { return medicine; }
-        public String getCategory() { return category; }
-        public int getQtySold() { return qtySold; }
-        public double getUnitPrice() { return unitPrice; }
-        public double getRevenue() { return revenue; }
-        public double getCost() { return cost; }
-        public double getProfit() { return profit; }
-        public LocalDate getExpiryDate() { return expiryDate; }
+        public LocalDate getDate() {
+            return date;
+        }
+
+        public String getBillNumber() {
+            return billNumber;
+        }
+
+        public String getMedicine() {
+            return medicine;
+        }
+
+        public String getCategory() {
+            return category;
+        }
+
+        public int getQtySold() {
+            return qtySold;
+        }
+
+        public double getUnitPrice() {
+            return unitPrice;
+        }
+
+        public double getRevenue() {
+            return revenue;
+        }
+
+        public double getCost() {
+            return cost;
+        }
+
+        public double getProfit() {
+            return profit;
+        }
+
+        public LocalDate getExpiryDate() {
+            return expiryDate;
+        }
     }
 }

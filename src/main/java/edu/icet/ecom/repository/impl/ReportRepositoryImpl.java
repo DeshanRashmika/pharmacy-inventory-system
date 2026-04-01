@@ -109,8 +109,6 @@ public class ReportRepositoryImpl implements ReportRepository {
                 LocalDate value = to == null ? LocalDate.now().plusDays(30) : to;
                 statement.setDate(1, Date.valueOf(value));
             }
-            case STOCK -> {
-            }
         }
     }
 
