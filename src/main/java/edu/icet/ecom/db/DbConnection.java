@@ -60,8 +60,7 @@ public class DbConnection {
                 try {
                     appStatement.execute(sql);
                 } catch (SQLException ignored) {
-                    // Ignore duplicate/exists cases during repeated startup.
-                }
+               }
             }
         } catch (SQLException e) {
             System.err.println("Schema initialization warning: " + e.getMessage());
