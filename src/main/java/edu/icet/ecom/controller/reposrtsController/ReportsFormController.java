@@ -224,13 +224,16 @@ public class ReportsFormController {
     }
 
     private java.util.List<ReportRowDto> loadRowsForActiveTab(LocalDate from, LocalDate to) {
-        return switch (activeTab) {
-            case SALES -> reportService.getSalesReport(from, to);
-            case STOCK -> reportService.getStockReport();
-            case EXPIRY -> reportService.getExpiryReport(LocalDate.now().plusDays(30));
-            case PURCHASE -> reportService.getPurchaseReport(from, to);
-            case PROFIT -> reportService.getProfitReport(from, to);
-        };
+        switch (activeTab) {
+            case SALES:
+                return reportService.getSalesReport(from, to);
+            case PURCHASE:
+                return reportService.getPurchaseReport(from, to);
+            case PROFIT:
+                return reportService.getProfitReport(from, to);
+            default:
+                return new java.util.ArrayList<>();
+        }
     }
 
     private ReportRow toReportRow(ReportRowDto row) {
@@ -305,11 +308,18 @@ public class ReportsFormController {
         categoryRevenue.forEach((category, revenue) -> categorySeries.getData().add(new XYChart.Data<>(category, revenue)));
         chartCategory.getData().add(categorySeries);
 
-        int days = switch (cmbRevenuePeriod.getValue()) {
-            case PERIOD_7_DAYS -> 7;
-            case PERIOD_90_DAYS -> 90;
-            default -> 30;
-        };
+        int days;
+        switch (cmbRevenuePeriod.getValue()) {
+            case PERIOD_7_DAYS:
+                days = 7;
+                break;
+            case PERIOD_90_DAYS:
+                days = 90;
+                break;
+            default:
+                days = 30;
+                break;
+        }
         LocalDate startDate = LocalDate.now().minusDays((long) days - 1L);
 
         Map<YearMonth, Double> monthRevenue = new LinkedHashMap<>();

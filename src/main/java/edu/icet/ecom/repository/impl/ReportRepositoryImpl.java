@@ -97,32 +97,50 @@ public class ReportRepositoryImpl implements ReportRepository {
 
     private void bindDates(PreparedStatement statement, LocalDate from, LocalDate to, QueryType queryType) throws SQLException {
         switch (queryType) {
-            case SALES, PURCHASE, PROFIT -> {
+            case SALES:
+            case PURCHASE:
+            case PROFIT:
                 Date fromDate = from == null ? null : Date.valueOf(from);
                 Date toDate = to == null ? null : Date.valueOf(to);
                 statement.setDate(1, fromDate);
                 statement.setDate(2, fromDate);
                 statement.setDate(3, toDate);
                 statement.setDate(4, toDate);
-            }
-            case EXPIRY -> {
+                break;
+
+            case EXPIRY:
                 LocalDate value = to == null ? LocalDate.now().plusDays(30) : to;
                 statement.setDate(1, Date.valueOf(value));
-            }
+                break;
+
+            case STOCK:
+                break;
         }
     }
 
     private ReportRowDto mapRow(ResultSet resultSet, QueryType queryType) throws SQLException {
-        LocalDate date = switch (queryType) {
-            case STOCK, EXPIRY, PURCHASE -> resultSet.getDate("report_date").toLocalDate();
-            default -> resultSet.getDate("sale_date").toLocalDate();
-        };
-
-        String billNumber = switch (queryType) {
-            case STOCK, EXPIRY, PURCHASE -> resultSet.getString("bill_no");
-            default -> resultSet.getString("bill_number");
-        };
-
+        LocalDate date;
+        switch (queryType) {
+            case STOCK:
+            case EXPIRY:
+            case PURCHASE:
+                date = resultSet.getDate("report_date").toLocalDate();
+                break;
+            default:
+                date = resultSet.getDate("sale_date").toLocalDate();
+                break;
+        }
+        String billNumber;
+        switch (queryType) {
+            case STOCK:
+            case EXPIRY:
+            case PURCHASE:
+                billNumber = resultSet.getString("bill_no");
+                break;
+            default:
+                billNumber = resultSet.getString("bill_number");
+                break;
+        }
         return new ReportRowDto(
                 date,
                 billNumber,
